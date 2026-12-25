@@ -2345,3 +2345,51 @@ svg {
     max-width: none;
   }
 }
+
+.catalogue-design-standard {
+  border: 1px solid var(--obiter-border);
+  border-radius: var(--obiter-radius-xl);
+  background: var(--obiter-surface);
+}
+
+.catalogue-design-standard .ob-card {
+  margin-top: var(--obiter-space-24);
+}
+
+.catalogue-design-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--obiter-space-8);
+}
+
+.catalogue-design-row + .catalogue-design-row {
+  margin-top: var(--obiter-space-12);
+}
+
+.catalogue-design-row + .ob-responsive-table {
+  margin-top: var(--obiter-space-16);
+}
+
+.catalogue-design-table__name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.catalogue-design-table__name strong {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.catalogue-design-table__name span {
+  color: var(--obiter-text-muted);
+  font-size: var(--obiter-text-caption);
+}
+
+.catalogue-design-authorities {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--obiter-space-12);
+  margin-top: var(--obiter-space-16);
+}

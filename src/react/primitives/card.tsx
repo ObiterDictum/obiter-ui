@@ -1,8 +1,25 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 import { cn } from '../lib/cn'
 
+export function cardClassName({
+  interactive = false,
+  selected = false,
+  className,
+}: {
+  interactive?: boolean
+  selected?: boolean
+  className?: string
+} = {}) {
+  return cn(
+    'ob-card',
+    interactive && 'ob-card--interactive',
+    selected && 'ob-card--selected',
+    className,
+  )
+}
+
 export function Card({ className, ...props }: HTMLAttributes<HTMLElement>) {
-  return <section className={cn('ob-card', className)} {...props} />
+  return <section className={cardClassName({ className })} {...props} />
 }
 
 export function CardHead({

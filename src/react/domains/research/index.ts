@@ -16,6 +16,16 @@ export {
   AuthorityMapButton,
   type AuthorityMapButtonProps,
 } from './AuthorityMapButton'
+
+export {
+  AuthorityCard,
+  RelationshipConnectorLabel,
+  TreatmentStatusBadge,
+  type AuthorityCardProps,
+  type AuthorityRelationship,
+  type RelationshipConnectorLabelProps,
+  type TreatmentStatusBadgeProps,
+} from '../../primitives/authority-map'
 export {
   FindCaseLawNotices,
   type FindCaseLawNoticesProps,

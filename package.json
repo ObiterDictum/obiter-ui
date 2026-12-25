@@ -24,7 +24,8 @@
     "./tokens.css": "./src/foundation/tokens.css",
     "./fonts.css": "./src/foundation/fonts.css",
     "./styles.css": "./src/foundation/styles.css",
-    "./tailwind.css": "./src/foundation/tailwind.css"
+    "./tailwind.css": "./src/foundation/tailwind.css",
+    "./testing/overflow-check": "./src/testing/overflow-check.ts"
   },
   "files": [
     "src",

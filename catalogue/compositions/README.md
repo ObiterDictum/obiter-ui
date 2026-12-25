@@ -8,6 +8,7 @@ domain to match `src/react/domains/`:
   provenance, model traces, time trail and review grid compositions
 - `overlays/` — dialogs, menus, sheets, toolbars and review-bar compositions
 - `controls/` — Group 4 controls and forms state catalogue
+- `design-standard/` — page layout, cards, status labels, filters, responsive tables and authority map primitives
 - `documents/` — document workspace, redaction and catalogue review workflow
 - `research/` — search, legal sources, citation and verification screens
 - `agent/` — agent conversation and evidence screens

@@ -37,6 +37,7 @@ describe('package exports', () => {
       './fonts.css',
       './styles.css',
       './tailwind.css',
+      './testing/overflow-check',
     ]) {
       expect(pkg.exports[key]).toBeDefined()
     }
@@ -57,6 +58,9 @@ describe('package exports', () => {
     )
     expect(pkg.exports['./tokens.css']).toBe('./src/foundation/tokens.css')
     expect(pkg.exports['./fonts.css']).toBe('./src/foundation/fonts.css')
+    expect(pkg.exports['./testing/overflow-check']).toBe(
+      './src/testing/overflow-check.ts',
+    )
     for (const target of Object.values(pkg.exports)) {
       if (target.includes('*')) continue
       expect(existsSync(resolve(root, target))).toBe(true)
@@ -82,6 +86,16 @@ describe('package exports', () => {
     const expected = [
       'cn',
       'Card',
+      'cardClassName',
+      'PageContainer',
+      'PageHeader',
+      'FilterRow',
+      'FilterOption',
+      'ResponsiveTable',
+      'StatusLabel',
+      'AuthorityCard',
+      'RelationshipConnectorLabel',
+      'TreatmentStatusBadge',
       'CardHead',
       'CardBody',
       'CardFoot',

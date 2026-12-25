@@ -19,6 +19,7 @@ import { ResearchCatalogue } from './compositions/research'
 import { TablesCatalogue } from './compositions/tables/tables'
 import { OverlaysCatalogue } from './compositions/overlays/overlays'
 import { ControlsCatalogue } from './compositions/controls/controls'
+import { DesignStandardCatalogue } from './compositions/design-standard/design-standard'
 import { ComponentsGallery, StandardsChecklist } from './primitives'
 
 const saved = window.localStorage.getItem(THEME_STORAGE_KEY)
@@ -46,6 +47,7 @@ function App() {
             <a href="#search">Search and evidence</a>
             <a href="#tables">Tables and review grids</a>
             <a href="#controls">Controls and forms</a>
+            <a href="#design-standard">Design standard</a>
             <a href="#components">Components</a>
             <a href="#standards">Standards</a>
           </nav>
@@ -121,6 +123,17 @@ function App() {
         <TablesCatalogue />
 
         <ControlsCatalogue />
+
+        <section className="catalogue-section" id="design-standard">
+          <div className="catalogue-section__head">
+            <h2>Design standard and map primitives</h2>
+            <p>
+              Page layout, cards, status labels, filters, responsive tables and
+              shared authority map pieces with invented data only.
+            </p>
+          </div>
+          <DesignStandardCatalogue />
+        </section>
 
         <ResearchCatalogue />
 

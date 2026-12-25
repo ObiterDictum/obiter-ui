@@ -245,15 +245,35 @@ describe('Authority map primitives', () => {
     )
   })
 
-  it('shows treatment only when checked and hides unchecked treatment by default', () => {
+  it('maps typed treatment statuses to labels and hides not-checked by default', () => {
     const { container, rerender } = render(<TreatmentStatusBadge />)
     expect(container.textContent).toBe('')
     rerender(
-      <TreatmentStatusBadge checked={false} notCheckedLabel="Not checked" />,
+      <TreatmentStatusBadge
+        status="not_checked"
+        notCheckedLabel="Not checked"
+      />,
     )
     expect(screen.getByText('Not checked')).toBeTruthy()
-    rerender(<TreatmentStatusBadge checked />)
+    rerender(<TreatmentStatusBadge status="no_adverse" />)
     expect(screen.getByText('No adverse treatment found')).toBeTruthy()
+    rerender(<TreatmentStatusBadge status="qualified" />)
+    expect(screen.getByText('Qualified treatment')).toBeTruthy()
+    rerender(<TreatmentStatusBadge status="overruled" />)
+    expect(screen.getByText('Overruled')).toBeTruthy()
+    rerender(<TreatmentStatusBadge status="adverse" />)
+    expect(screen.getByText('Adverse treatment found')).toBeTruthy()
+  })
+
+  it('never shows no-adverse treatment for adverse, overruled or doubted statuses', () => {
+    for (const status of ['adverse', 'overruled', 'doubted'] as const) {
+      const { container, unmount } = render(
+        <TreatmentStatusBadge status={status} />,
+      )
+      expect(container.textContent?.trim().length).toBeGreaterThan(0)
+      expect(screen.queryByText('No adverse treatment found')).toBeNull()
+      unmount()
+    }
   })
 
   it('composes relationship, treatment and metadata on the shared Card', () => {
@@ -265,7 +285,7 @@ describe('Authority map primitives', () => {
         court="Example High Court"
         date="18 November 2026"
         relationship="distinguishes"
-        treatmentChecked
+        treatmentStatus="no_adverse"
         selected
         onSelect={onSelect}
       >
@@ -286,6 +306,7 @@ describe('Authority map primitives', () => {
     expect(screen.getByText('distinguishes')).toBeTruthy()
     expect(screen.getByText('No adverse treatment found')).toBeTruthy()
     expect(screen.getByText(/Example High Court/)).toBeTruthy()
+    expect(card.getAttribute('aria-pressed')).toBe('true')
     fireEvent.click(card)
     expect(onSelect).toHaveBeenCalledTimes(1)
   })
@@ -296,11 +317,40 @@ describe('Authority map primitives', () => {
         title="Invented Statute (Synthetic)"
         citation="Example Act 2026, s 4"
         relationship="cites"
-        treatmentChecked={false}
+        treatmentStatus="not_checked"
       />,
     )
     expect(screen.getByText('Invented Statute (Synthetic)')).toBeTruthy()
     expect(screen.queryByRole('button')).toBeNull()
     expect(screen.queryByText('No adverse treatment found')).toBeNull()
+  })
+
+  it('preserves interactive and selected classes when no onSelect is supplied', () => {
+    render(
+      <AuthorityCard
+        title="Invented Interactive Card"
+        interactive
+        selected
+        treatmentStatus="no_adverse"
+      />,
+    )
+    const card = screen
+      .getByText('Invented Interactive Card')
+      .closest('.ob-card')
+    expect(card).toBeTruthy()
+    expect(card?.className.split(' ')).toEqual(
+      expect.arrayContaining(['ob-card--interactive', 'ob-card--selected']),
+    )
+    expect(card?.getAttribute('aria-pressed')).toBe('true')
+  })
+
+  it('sets aria-pressed false for an unselected selectable card', () => {
+    render(
+      <AuthorityCard title="Invented Selectable Card" onSelect={() => {}} />,
+    )
+    const card = screen.getByRole('button', {
+      name: 'Invented Selectable Card',
+    })
+    expect(card.getAttribute('aria-pressed')).toBe('false')
   })
 })

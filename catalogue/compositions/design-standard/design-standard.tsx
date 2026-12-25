@@ -14,6 +14,7 @@ import {
   StatusLabel,
   TreatmentStatusBadge,
   type AuthorityRelationship,
+  type AuthorityTreatmentStatus,
   type ResponsiveTableColumn,
 } from '@obiter/ui'
 
@@ -32,15 +33,24 @@ const relationships: AuthorityRelationship[] = [
   'overrules',
 ]
 
-const authorities = [
+const authorities: Array<{
+  id: string
+  title: string
+  citation: string
+  court: string
+  date: string
+  relationship: AuthorityRelationship
+  treatmentStatus: AuthorityTreatmentStatus
+  body: string
+}> = [
   {
     id: 'a1',
     title: 'Invented Holdings Ltd v Example Publishing Ltd',
     citation: '[2026] EWHC 114 (Synthetic)',
     court: 'Example High Court',
     date: '18 November 2026',
-    relationship: 'cites' as const,
-    treatmentChecked: true,
+    relationship: 'cites',
+    treatmentStatus: 'no_adverse',
     body: 'Follows the invented principle about notice periods.',
   },
   {
@@ -49,8 +59,8 @@ const authorities = [
     citation: '[2025] EWCA Civ 42 (Synthetic)',
     court: 'Example Court of Appeal',
     date: '2 October 2026',
-    relationship: 'distinguishes' as const,
-    treatmentChecked: false,
+    relationship: 'distinguishes',
+    treatmentStatus: 'not_checked',
     body: 'Distinguishes the invented principle on different facts.',
   },
   {
@@ -59,18 +69,28 @@ const authorities = [
     citation: '[2024] EWHC 900 (Synthetic)',
     court: 'Example High Court',
     date: '14 February 2026',
-    relationship: 'overrules' as const,
-    treatmentChecked: false,
+    relationship: 'overrules',
+    treatmentStatus: 'overruled',
     body: 'A synthetic authority shown with a red connector label.',
+  },
+  {
+    id: 'a4',
+    title: 'Northgate Sample Ltd v Invented Media Ltd',
+    citation: '[2025] EWHC 301 (Synthetic)',
+    court: 'Example High Court',
+    date: '5 June 2026',
+    relationship: 'doubts',
+    treatmentStatus: 'qualified',
+    body: 'A synthetic doubted authority with a qualified treatment badge.',
   },
 ]
 
 const filterOptions = [
-  { id: 'all', label: 'All', count: 6 },
-  { id: 'cites', label: 'Cites', count: 3 },
-  { id: 'distinguishes', label: 'Distinguishes', count: 2 },
-  { id: 'doubts', label: 'Doubts', count: 1 },
-  { id: 'overrules', label: 'Overrules', count: 1 },
+  { id: 'all', label: 'All' },
+  { id: 'cites', label: 'Cites' },
+  { id: 'distinguishes', label: 'Distinguishes' },
+  { id: 'doubts', label: 'Doubts' },
+  { id: 'overrules', label: 'Overrules' },
 ]
 
 interface DocumentRow {
@@ -186,7 +206,13 @@ export function DesignStandardCatalogue() {
               <FilterOption
                 key={option.id}
                 active={filter === option.id}
-                count={option.count}
+                count={
+                  option.id === 'all'
+                    ? authorities.length
+                    : authorities.filter(
+                        (authority) => authority.relationship === option.id,
+                      ).length
+                }
                 onClick={() => setFilter(option.id)}
               >
                 {option.label}
@@ -209,8 +235,15 @@ export function DesignStandardCatalogue() {
             {relationships.map((relation) => (
               <RelationshipConnectorLabel key={relation} relation={relation} />
             ))}
-            <TreatmentStatusBadge checked />
-            <TreatmentStatusBadge notCheckedLabel="Not checked" />
+            <TreatmentStatusBadge status="no_adverse" />
+            <TreatmentStatusBadge status="qualified" />
+            <TreatmentStatusBadge status="doubted" />
+            <TreatmentStatusBadge status="overruled" />
+            <TreatmentStatusBadge status="adverse" />
+            <TreatmentStatusBadge
+              status="not_checked"
+              notCheckedLabel="Not checked"
+            />
           </div>
           <div className="catalogue-design-authorities">
             {visibleAuthorities.map((authority) => (
@@ -221,7 +254,7 @@ export function DesignStandardCatalogue() {
                 court={authority.court}
                 date={authority.date}
                 relationship={authority.relationship}
-                treatmentChecked={authority.treatmentChecked}
+                treatmentStatus={authority.treatmentStatus}
                 selected={selected === authority.id}
                 onSelect={() => setSelected(authority.id)}
               >

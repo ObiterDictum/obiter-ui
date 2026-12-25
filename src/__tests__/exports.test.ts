@@ -10,7 +10,7 @@ import * as tables from '../react/tables'
 const root = resolve(__dirname, '../..')
 const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8')) as {
   name: string
-  exports: Record<string, string>
+  exports: Record<string, string | Record<string, string>>
   sideEffects: string[]
   dependencies: Record<string, string>
   peerDependencies: Record<string, string>
@@ -58,12 +58,22 @@ describe('package exports', () => {
     )
     expect(pkg.exports['./tokens.css']).toBe('./src/foundation/tokens.css')
     expect(pkg.exports['./fonts.css']).toBe('./src/foundation/fonts.css')
-    expect(pkg.exports['./testing/overflow-check']).toBe(
-      './src/testing/overflow-check.ts',
-    )
-    for (const target of Object.values(pkg.exports)) {
-      if (target.includes('*')) continue
-      expect(existsSync(resolve(root, target))).toBe(true)
+    expect(pkg.exports['./testing/overflow-check']).toEqual({
+      types: './dist/testing/overflow-check.d.ts',
+      import: './dist/testing/overflow-check.js',
+      default: './dist/testing/overflow-check.js',
+    })
+    for (const [key, target] of Object.entries(pkg.exports)) {
+      const paths =
+        typeof target === 'string' ? [target] : Object.values(target)
+      for (const path of paths) {
+        if (path.includes('*')) continue
+        if (key === './testing/overflow-check') {
+          expect(path.startsWith('./dist/')).toBe(true)
+          continue
+        }
+        expect(existsSync(resolve(root, path))).toBe(true)
+      }
     }
     expect(pkg.sideEffects).toContain('**/*.css')
   })

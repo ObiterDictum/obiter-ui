@@ -352,7 +352,7 @@ button.ob-authority-card {
   }
 }
 
-@media (min-width: 761px) {
+@container (min-width: 761px) {
   .ob-responsive-table__table {
     display: table;
     table-layout: fixed;
@@ -391,7 +391,6 @@ button.ob-authority-card {
   .ob-responsive-table__row {
     display: table-row;
     padding: 0;
-    border: 0;
   }
 
   .ob-responsive-table__th {

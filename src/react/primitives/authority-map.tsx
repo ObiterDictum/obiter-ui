@@ -6,6 +6,14 @@ import { StatusLabel } from './status-label'
 export type AuthorityRelationship =
   'cites' | 'distinguishes' | 'doubts' | 'overrules'
 
+export type AuthorityTreatmentStatus =
+  | 'not_checked'
+  | 'no_adverse'
+  | 'qualified'
+  | 'doubted'
+  | 'overruled'
+  | 'adverse'
+
 export interface RelationshipConnectorLabelProps {
   relation?: AuthorityRelationship
   label?: string
@@ -39,38 +47,50 @@ export function RelationshipConnectorLabel({
   )
 }
 
+const TREATMENT_PRESENTATION = {
+  no_adverse: { label: 'No adverse treatment found', tone: 'success' },
+  qualified: { label: 'Qualified treatment', tone: 'warning' },
+  doubted: { label: 'Treatment doubted', tone: 'warning' },
+  overruled: { label: 'Overruled', tone: 'danger' },
+  adverse: { label: 'Adverse treatment found', tone: 'danger' },
+} as const satisfies Record<
+  Exclude<AuthorityTreatmentStatus, 'not_checked'>,
+  { label: string; tone: 'success' | 'warning' | 'danger' }
+>
+
 export interface TreatmentStatusBadgeProps {
-  checked?: boolean
+  status?: AuthorityTreatmentStatus
   notCheckedLabel?: string | null
   className?: string
 }
 
 export function TreatmentStatusBadge({
-  checked = false,
+  status = 'not_checked',
   notCheckedLabel = null,
   className,
 }: TreatmentStatusBadgeProps) {
-  if (checked) {
+  if (status === 'not_checked') {
+    if (!notCheckedLabel) return null
     return (
       <StatusLabel
         variant="tag"
-        tone="success"
+        tone="neutral"
         className={cn('ob-treatment-badge', className)}
-        data-treatment="checked"
+        data-treatment={status}
       >
-        No adverse treatment found
+        {notCheckedLabel}
       </StatusLabel>
     )
   }
-  if (!notCheckedLabel) return null
+  const presentation = TREATMENT_PRESENTATION[status]
   return (
     <StatusLabel
       variant="tag"
-      tone="neutral"
+      tone={presentation.tone}
       className={cn('ob-treatment-badge', className)}
-      data-treatment="not-checked"
+      data-treatment={status}
     >
-      {notCheckedLabel}
+      {presentation.label}
     </StatusLabel>
   )
 }
@@ -81,7 +101,7 @@ export interface AuthorityCardProps {
   court?: string
   date?: string
   relationship?: AuthorityRelationship
-  treatmentChecked?: boolean
+  treatmentStatus?: AuthorityTreatmentStatus
   notCheckedLabel?: string | null
   selected?: boolean
   interactive?: boolean
@@ -96,13 +116,13 @@ function AuthorityCardContent({
   court,
   date,
   relationship,
-  treatmentChecked,
+  treatmentStatus,
   notCheckedLabel,
   children,
 }: AuthorityCardProps) {
   const meta = [citation, court, date].filter(Boolean).join(' · ')
   const showTreatment =
-    treatmentChecked !== undefined || Boolean(notCheckedLabel)
+    treatmentStatus !== undefined || Boolean(notCheckedLabel)
   return (
     <>
       {relationship ? (
@@ -112,7 +132,7 @@ function AuthorityCardContent({
       {meta ? <span className="ob-authority-card__meta">{meta}</span> : null}
       {showTreatment ? (
         <TreatmentStatusBadge
-          checked={treatmentChecked}
+          status={treatmentStatus}
           notCheckedLabel={notCheckedLabel}
         />
       ) : null}
@@ -125,8 +145,9 @@ function AuthorityCardContent({
 
 export function AuthorityCard(props: AuthorityCardProps) {
   const { selected = false, interactive = false, onSelect, className } = props
+  const isInteractive = interactive || Boolean(onSelect)
   const classes = cardClassName({
-    interactive: interactive || Boolean(onSelect),
+    interactive: isInteractive,
     selected,
     className: cn('ob-authority-card', className),
   })
@@ -136,14 +157,22 @@ export function AuthorityCard(props: AuthorityCardProps) {
         type="button"
         className={classes}
         onClick={onSelect}
-        aria-pressed={selected || undefined}
+        aria-pressed={Boolean(selected)}
       >
         <AuthorityCardContent {...props} />
       </button>
     )
   }
   return (
-    <Card className={cn('ob-authority-card', className)}>
+    <Card
+      className={cn(
+        'ob-authority-card',
+        interactive && 'ob-card--interactive',
+        selected && 'ob-card--selected',
+        className,
+      )}
+      aria-pressed={interactive ? Boolean(selected) : undefined}
+    >
       <AuthorityCardContent {...props} />
     </Card>
   )

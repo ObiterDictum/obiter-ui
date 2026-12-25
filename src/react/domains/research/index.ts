@@ -23,6 +23,7 @@ export {
   TreatmentStatusBadge,
   type AuthorityCardProps,
   type AuthorityRelationship,
+  type AuthorityTreatmentStatus,
   type RelationshipConnectorLabelProps,
   type TreatmentStatusBadgeProps,
 } from '../../primitives/authority-map'

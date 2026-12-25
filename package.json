@@ -25,10 +25,15 @@
     "./fonts.css": "./src/foundation/fonts.css",
     "./styles.css": "./src/foundation/styles.css",
     "./tailwind.css": "./src/foundation/tailwind.css",
-    "./testing/overflow-check": "./src/testing/overflow-check.ts"
+    "./testing/overflow-check": {
+      "types": "./dist/testing/overflow-check.d.ts",
+      "import": "./dist/testing/overflow-check.js",
+      "default": "./dist/testing/overflow-check.js"
+    }
   },
   "files": [
     "src",
+    "dist",
     "docs",
     "examples",
     "PROVENANCE.md",

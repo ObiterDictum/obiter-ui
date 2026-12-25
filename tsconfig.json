@@ -26,7 +26,8 @@
       "@obiter/ui/overlays": ["./src/react/overlays/index.ts"],
       "@obiter/ui/research": ["./src/react/domains/research/index.ts"],
       "@obiter/ui/documents": ["./src/react/domains/documents/index.ts"],
-      "@obiter/ui/settings": ["./src/react/domains/settings/index.ts"]
+      "@obiter/ui/settings": ["./src/react/domains/settings/index.ts"],
+      "@obiter/ui/testing/overflow-check": ["./src/testing/overflow-check.ts"]
     }
   },
   "include": ["src", "catalogue", "examples", "tests", "scripts"]

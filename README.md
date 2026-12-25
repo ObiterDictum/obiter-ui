@@ -18,7 +18,7 @@ bun run typecheck
 bun run test                      # unit, accessibility and tree-shaking tests
 bun run build                     # catalogue bundle + library declarations
 bun run format:check
-bun run leak-check                # private-repo, path and import guard
+bun run leak-check                # public-repo, path and synthetic-fixture guard
 bun run test:e2e                  # Playwright chromium + mobile projects
 bun run verify                    # typecheck, unit tests, build and e2e
 ```
@@ -28,25 +28,26 @@ If Playwright browsers are missing on a fresh machine, run
 
 ## Exports
 
-| Export                      | Purpose                                                                                       |
-| --------------------------- | --------------------------------------------------------------------------------------------- |
-| `@obiter/ui`                | Components, theme hooks and helpers; imports tokens and component CSS                         |
-| `@obiter/ui/tokens.css`     | Light/dark `--obiter-*` tokens, status colours and 15 category colours                        |
-| `@obiter/ui/fonts.css`      | Self-hosted Inter and IBM Plex Mono Latin subsets                                             |
-| `@obiter/ui/styles.css`     | Component CSS entry point (imports tokens)                                                    |
-| `@obiter/ui/tailwind.css`   | Optional Tailwind 4 `@theme` compatibility mapping                                            |
-| `@obiter/ui/icons`          | Tree-shakable icon set with existing names and props                                          |
-| `@obiter/ui/icons/shell`    | Shell icon subset                                                                             |
-| `@obiter/ui/person-name`    | Existing person-name helpers                                                                  |
-| `@obiter/ui/agent-presence` | Agent presence indicator                                                                      |
-| `@obiter/ui/brand/*`        | Obiter brand assets                                                                           |
-| `@obiter/ui/shell`          | Presentational app-shell navigation, layout, tabs, splits and states                          |
-| `@obiter/ui/settings`       | Settings sections, auth screens, onboarding, home, matters and playbooks                      |
-| `@obiter/ui/agent`          | Presentational Agent / Heilbron conversation, claims, evidence and composer UI                |
-| `@obiter/ui/tables`         | Tables, data lists, matrix review, chronology, provenance, traces, playbooks and review grids |
-| `@obiter/ui/overlays`       | Group 5 dialogs, drawers, menus, toolbars, toasts and review bars                             |
-| `@obiter/ui/research`       | Search, citations, judgment/legislation readers, verification/evidence                        |
-| `@obiter/ui/documents`      | Document viewer/desk shells, redaction workspace, runs, finalise/share                        |
+| Export                              | Purpose                                                                                               |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `@obiter/ui`                        | Components, theme hooks and helpers; imports tokens and component CSS                                 |
+| `@obiter/ui/tokens.css`             | Light/dark `--obiter-*` tokens, status colours and 15 category colours                                |
+| `@obiter/ui/fonts.css`              | Self-hosted Inter and IBM Plex Mono Latin subsets                                                     |
+| `@obiter/ui/styles.css`             | Component CSS entry point (imports tokens)                                                            |
+| `@obiter/ui/tailwind.css`           | Optional Tailwind 4 `@theme` compatibility mapping                                                    |
+| `@obiter/ui/testing/overflow-check` | Shared overflow checker for Playwright layouts (`expectNoOverflow`, `findOverflow`, `overflowReport`) |
+| `@obiter/ui/icons`                  | Tree-shakable icon set with existing names and props                                                  |
+| `@obiter/ui/icons/shell`            | Shell icon subset                                                                                     |
+| `@obiter/ui/person-name`            | Existing person-name helpers                                                                          |
+| `@obiter/ui/agent-presence`         | Agent presence indicator                                                                              |
+| `@obiter/ui/brand/*`                | Obiter brand assets                                                                                   |
+| `@obiter/ui/shell`                  | Presentational app-shell navigation, layout, tabs, splits and states                                  |
+| `@obiter/ui/settings`               | Settings sections, auth screens, onboarding, home, matters and playbooks                              |
+| `@obiter/ui/agent`                  | Presentational Agent / Heilbron conversation, claims, evidence and composer UI                        |
+| `@obiter/ui/tables`                 | Tables, data lists, matrix review, chronology, provenance, traces, playbooks and review grids         |
+| `@obiter/ui/overlays`               | Group 5 dialogs, drawers, menus, toolbars, toasts and review bars                                     |
+| `@obiter/ui/research`               | Search, citations, judgment/legislation readers, verification/evidence                                |
+| `@obiter/ui/documents`              | Document viewer/desk shells, redaction workspace, runs, finalise/share                                |
 
 Existing Obiter names and props are preserved for `Button`, `Input`, `Select`,
 `DatePicker`, `Switch`, `Tabs`, `Dialog`, `Menu`, `ContextMenu`, `Popover`,
@@ -61,6 +62,9 @@ Shared primitives for document-first workflows:
 - `ReviewList`, `ReviewListRow`, `SplitPane`, `Notice`, `ActionBar`
 - `DocumentSheet`, `DocumentPageNumber`, `DocumentMark`, `RedactionBar`
 - `DocumentCompare` (authorised comparison, linked scroll/zoom, compact toggle)
+- `PageContainer`, `PageHeader`, `FilterRow`, `FilterOption`, `ResponsiveTable`
+- `StatusLabel` (with `StatusDot` alias) and `cardClassName`
+- `AuthorityCard`, `RelationshipConnectorLabel`, `TreatmentStatusBadge`
 - `ThemeToggle`, `useAppTheme`, `useThemeChoice`, `setAppTheme`,
   `applyAppTheme`, `THEME_STORAGE_KEY`, `useMediaQuery`
 

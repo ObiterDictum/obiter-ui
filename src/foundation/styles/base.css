@@ -177,41 +177,6 @@
   }
 }
 
-.ob-status {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--obiter-space-4);
-  font-family: var(--obiter-font-sans);
-  font-size: var(--obiter-text-meta);
-  line-height: var(--obiter-text-meta-line-height);
-  color: var(--obiter-text);
-  white-space: nowrap;
-}
-
-.ob-dot {
-  width: 6px;
-  height: 6px;
-  flex: 0 0 auto;
-  border-radius: var(--obiter-radius-pill);
-  background: var(--obiter-text-subtle);
-}
-
-.ob-status.is-info .ob-dot {
-  background: var(--obiter-status-info);
-}
-
-.ob-status.is-success .ob-dot {
-  background: var(--obiter-status-success);
-}
-
-.ob-status.is-warning .ob-dot {
-  background: var(--obiter-status-warning);
-}
-
-.ob-status.is-danger .ob-dot {
-  background: var(--obiter-status-danger);
-}
-
 .ob-badge {
   display: inline-flex;
   align-items: center;

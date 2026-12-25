@@ -8,6 +8,7 @@ const allowedDomains = new Set(['agent', 'documents', 'research', 'settings'])
 const allowedCompositions = new Set([
   'agent',
   'controls',
+  'design-standard',
   'documents',
   'overlays',
   'research',

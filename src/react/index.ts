@@ -16,7 +16,35 @@ export {
 } from './theme'
 export { ThemeToggle } from './theme-toggle'
 
-export { Card, CardHead, CardBody, CardFoot } from './primitives/card'
+export {
+  Card,
+  CardHead,
+  CardBody,
+  CardFoot,
+  cardClassName,
+} from './primitives/card'
+export { PageContainer } from './primitives/page-container'
+export { PageHeader, type PageHeaderProps } from './primitives/page-header'
+export {
+  FilterRow,
+  FilterOption,
+  type FilterOptionProps,
+} from './primitives/filter-row'
+export {
+  ResponsiveTable,
+  type ResponsiveTableColumn,
+  type ResponsiveTableProps,
+} from './primitives/responsive-table'
+export {
+  AuthorityCard,
+  RelationshipConnectorLabel,
+  TreatmentStatusBadge,
+  type AuthorityCardProps,
+  type AuthorityRelationship,
+  type AuthorityTreatmentStatus,
+  type RelationshipConnectorLabelProps,
+  type TreatmentStatusBadgeProps,
+} from './primitives/authority-map'
 export {
   Button,
   buttonClassName,
@@ -46,10 +74,12 @@ export {
   type SegmentedControlProps,
 } from './primitives/segmented-control'
 export {
-  StatusDot,
-  type StatusDotProps,
+  StatusLabel,
+  StatusLabel as StatusDot,
+  type StatusLabelProps,
+  type StatusLabelProps as StatusDotProps,
   type StatusTone,
-} from './primitives/status-dot'
+} from './primitives/status-label'
 export {
   ReviewList,
   ReviewListRow,

@@ -1,7 +1,32 @@
 .ob-card {
   min-width: 0;
+  border: 1px solid var(--obiter-border);
   border-radius: var(--obiter-radius-lg);
-  background: var(--obiter-surface);
+  background: var(--obiter-surface-raised);
+  box-sizing: border-box;
+}
+
+.ob-card--interactive {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ob-card--interactive:hover {
+  background: var(--obiter-fill);
+}
+
+.ob-card--interactive:focus-visible {
+  outline: 2px solid var(--obiter-ring);
+  outline-offset: 2px;
+}
+
+.ob-card--selected {
+  border-color: var(--obiter-text-muted);
 }
 
 .ob-card__head {

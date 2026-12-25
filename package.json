@@ -24,10 +24,16 @@
     "./tokens.css": "./src/foundation/tokens.css",
     "./fonts.css": "./src/foundation/fonts.css",
     "./styles.css": "./src/foundation/styles.css",
-    "./tailwind.css": "./src/foundation/tailwind.css"
+    "./tailwind.css": "./src/foundation/tailwind.css",
+    "./testing/overflow-check": {
+      "types": "./testing/overflow-check.d.ts",
+      "import": "./testing/overflow-check.js",
+      "default": "./testing/overflow-check.js"
+    }
   },
   "files": [
     "src",
+    "testing",
     "docs",
     "examples",
     "PROVENANCE.md",
@@ -38,12 +44,13 @@
     "test": "bun test --isolate src",
     "test:e2e": "bun run build:catalogue && playwright test",
     "build": "bun run build:catalogue && bun run build:lib",
-    "build:lib": "tsc -p tsconfig.build.json",
+    "build:lib": "bun run build:overflow-check && tsc -p tsconfig.build.json",
     "build:catalogue": "bun run scripts/build-catalogue.ts",
     "catalogue": "bun run scripts/serve-catalogue.ts",
     "verify": "bun run typecheck && bun run test && bun run build && bun run test:e2e",
     "format:check": "prettier --check .",
-    "leak-check": "bun run scripts/leak-check.ts"
+    "leak-check": "bun run scripts/leak-check.ts",
+    "build:overflow-check": "bun run scripts/build-overflow-check.ts"
   },
   "peerDependencies": {
     "react": "^19.0.0",

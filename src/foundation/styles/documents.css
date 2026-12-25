@@ -369,7 +369,7 @@
   gap: 8px;
 }
 
-.ob-doc-check > .ob-status {
+.ob-doc-check > .ob-status-label {
   flex: 0 0 92px;
   padding-top: 1px;
 }

@@ -121,6 +121,15 @@ describe('design tokens', () => {
     },
   )
 
+  it('keeps readable brand accent tokens separate from button fills and paper', () => {
+    expect(lightBlock).toContain('--obiter-brand-accent: #33475f;')
+    expect(lightBlock).toContain('--obiter-brand-accent-pressed: #283a50;')
+    expect(darkBlock).toContain('--obiter-brand: #54698a;')
+    expect(darkBlock).toContain('--obiter-brand-accent: #8fa6c4;')
+    expect(darkBlock).toContain('--obiter-brand-accent-pressed: #b3c3d8;')
+    expect(tokensCss).toContain("[data-theme='dark'] .bg-paper")
+  })
+
   it('covers all 15 redaction categories in both themes', () => {
     const categories = [
       'person-name',

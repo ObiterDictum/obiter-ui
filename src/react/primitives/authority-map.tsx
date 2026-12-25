@@ -171,7 +171,6 @@ export function AuthorityCard(props: AuthorityCardProps) {
         selected && 'ob-card--selected',
         className,
       )}
-      aria-pressed={interactive ? Boolean(selected) : undefined}
     >
       <AuthorityCardContent {...props} />
     </Card>

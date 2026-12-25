@@ -1,4 +1,12 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+} from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'bun:test'
 import * as ui from '../react'
@@ -59,23 +67,53 @@ describe('package exports', () => {
     expect(pkg.exports['./tokens.css']).toBe('./src/foundation/tokens.css')
     expect(pkg.exports['./fonts.css']).toBe('./src/foundation/fonts.css')
     expect(pkg.exports['./testing/overflow-check']).toEqual({
-      types: './dist/testing/overflow-check.d.ts',
-      import: './dist/testing/overflow-check.js',
-      default: './dist/testing/overflow-check.js',
+      types: './testing/overflow-check.d.ts',
+      import: './testing/overflow-check.js',
+      default: './testing/overflow-check.js',
     })
-    for (const [key, target] of Object.entries(pkg.exports)) {
+    for (const target of Object.values(pkg.exports)) {
       const paths =
         typeof target === 'string' ? [target] : Object.values(target)
       for (const path of paths) {
         if (path.includes('*')) continue
-        if (key === './testing/overflow-check') {
-          expect(path.startsWith('./dist/')).toBe(true)
-          continue
-        }
         expect(existsSync(resolve(root, path))).toBe(true)
       }
     }
     expect(pkg.sideEffects).toContain('**/*.css')
+  })
+
+  it('resolves overflow-check exports from tracked files only under Node', () => {
+    const dir = resolve(root, `.tracked-export-check-${process.pid}`)
+    rmSync(dir, { recursive: true, force: true })
+    mkdirSync(resolve(dir, 'testing'), { recursive: true })
+    copyFileSync(resolve(root, 'package.json'), resolve(dir, 'package.json'))
+    copyFileSync(
+      resolve(root, 'testing/overflow-check.js'),
+      resolve(dir, 'testing/overflow-check.js'),
+    )
+    copyFileSync(
+      resolve(root, 'testing/overflow-check.d.ts'),
+      resolve(dir, 'testing/overflow-check.d.ts'),
+    )
+    try {
+      const output = execFileSync(
+        'node',
+        [
+          '--input-type=module',
+          '-e',
+          "const m = await import('@obiter/ui/testing/overflow-check'); console.log(JSON.stringify(Object.keys(m).sort()))",
+        ],
+        { cwd: dir, encoding: 'utf8' },
+      )
+      expect(JSON.parse(output)).toEqual([
+        'OVERFLOW_VIEWPORTS',
+        'expectNoOverflow',
+        'findOverflow',
+        'overflowReport',
+      ])
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
   })
 
   it('contains no unpublished @obiter dependencies or absolute checkout paths', () => {

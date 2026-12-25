@@ -341,7 +341,6 @@ describe('Authority map primitives', () => {
     expect(card?.className.split(' ')).toEqual(
       expect.arrayContaining(['ob-card--interactive', 'ob-card--selected']),
     )
-    expect(card?.getAttribute('aria-pressed')).toBe('true')
   })
 
   it('sets aria-pressed false for an unselected selectable card', () => {

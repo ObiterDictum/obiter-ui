@@ -1,0 +1,514 @@
+.ob-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  padding: 4px;
+  border-radius: var(--obiter-radius-md);
+  background: var(--obiter-fill);
+  font-family: var(--obiter-font-sans);
+}
+
+.ob-seg--sm .ob-seg-item {
+  height: 24px;
+  font-size: var(--obiter-text-caption);
+}
+
+.ob-seg-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--obiter-space-4);
+  height: var(--obiter-control-compact);
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 0 var(--obiter-space-8);
+  border: 0;
+  border-radius: var(--obiter-radius-sm);
+  background: transparent;
+  color: var(--obiter-text-muted);
+  font-family: var(--obiter-font-sans);
+  font-size: var(--obiter-text-caption);
+  font-weight: 400;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ob-seg-item:hover {
+  color: var(--obiter-text);
+}
+
+.ob-seg-item.is-active {
+  background: var(--obiter-surface-raised);
+  color: var(--obiter-text);
+  box-shadow: var(--obiter-shadow-sm);
+}
+
+.ob-seg-item[disabled] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.ob-seg-count {
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+}
+
+.ob-zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--obiter-font-sans);
+}
+
+.ob-zoom-controls__value {
+  min-width: 44px;
+  text-align: center;
+  font-size: var(--obiter-text-caption);
+  font-variant-numeric: tabular-nums;
+  color: var(--obiter-text-muted);
+}
+
+.ob-zoom-controls__fit,
+.ob-zoom-controls__reset {
+  height: var(--obiter-control-compact);
+  padding: 0 var(--obiter-space-8);
+  border: 0;
+  border-radius: var(--obiter-radius-sm);
+  background: transparent;
+  color: var(--obiter-text-muted);
+  font-family: var(--obiter-font-sans);
+  font-size: var(--obiter-text-caption);
+  cursor: pointer;
+}
+
+.ob-zoom-controls__fit:hover,
+.ob-zoom-controls__reset:hover {
+  background: var(--obiter-hover);
+  color: var(--obiter-text);
+}
+
+.ob-zoom-controls__fit[aria-pressed='true'] {
+  background: var(--obiter-brand-soft);
+  color: var(--obiter-text);
+}
+
+.ob-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--obiter-space-8);
+  min-width: 0;
+}
+
+.ob-field--compact {
+  gap: 0;
+}
+
+.ob-field__label {
+  font-family: var(--obiter-font-sans);
+  font-size: var(--obiter-text-meta);
+  line-height: var(--obiter-text-meta-line-height);
+  color: var(--obiter-text);
+}
+
+.ob-field__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ob-input {
+  width: 100%;
+  height: var(--obiter-control-default);
+  padding: 0 var(--obiter-space-12);
+  border: 0;
+  border-radius: var(--obiter-radius-md);
+  background: var(--obiter-surface-raised);
+  box-shadow: inset 0 0 0 1px var(--obiter-border);
+  color: var(--obiter-text);
+  font-size: var(--obiter-text-meta);
+  line-height: var(--obiter-text-meta-line-height);
+  transition: box-shadow 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ob-input::placeholder {
+  color: var(--obiter-text-subtle);
+}
+
+.ob-input:hover {
+  box-shadow: inset 0 0 0 1px var(--obiter-border-strong);
+}
+
+.ob-input:focus,
+.ob-select-trigger:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 1px var(--obiter-brand),
+    0 0 0 3px var(--obiter-brand-soft);
+}
+
+.ob-input.is-invalid {
+  box-shadow: inset 0 0 0 1px var(--obiter-status-danger);
+}
+
+.ob-input.has-trailing {
+  padding-right: 40px;
+}
+
+.ob-input[disabled] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.ob-field__trailing {
+  position: absolute;
+  right: var(--obiter-space-8);
+  display: flex;
+  align-items: center;
+  color: var(--obiter-text-muted);
+  pointer-events: none;
+}
+
+.ob-field__hint {
+  margin: 0;
+  font-family: var(--obiter-font-sans);
+  font-size: var(--obiter-text-caption);
+  line-height: var(--obiter-text-caption-line-height);
+  color: var(--obiter-text-subtle);
+}
+
+.ob-field__hint--error {
+  color: var(--obiter-status-danger);
+}
+
+.ob-select-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--obiter-space-8);
+  width: 100%;
+  height: var(--obiter-control-default);
+  padding: 0 var(--obiter-space-12);
+  border: 0;
+  border-radius: var(--obiter-radius-md);
+  background: var(--obiter-surface-raised);
+  box-shadow: inset 0 0 0 1px var(--obiter-border);
+  color: var(--obiter-text);
+  font-size: var(--obiter-text-meta);
+  cursor: pointer;
+  transition: box-shadow 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ob-select-trigger:hover {
+  box-shadow: inset 0 0 0 1px var(--obiter-border-strong);
+}
+
+.ob-select-trigger.is-invalid {
+  box-shadow: inset 0 0 0 1px var(--obiter-status-danger);
+}
+
+.ob-select-trigger[disabled] {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.ob-select-trigger--compact {
+  width: auto;
+  height: var(--obiter-control-compact);
+  padding: 0 var(--obiter-space-8);
+  background: var(--obiter-fill);
+  box-shadow: none;
+  font-size: var(--obiter-text-caption);
+  color: var(--obiter-text-muted);
+}
+
+.ob-select-trigger--compact:hover {
+  background: var(--obiter-fill-hover);
+  box-shadow: none;
+}
+
+.ob-select-placeholder {
+  color: var(--obiter-text-subtle);
+}
+
+.ob-select-icon {
+  display: inline-flex;
+  color: var(--obiter-text-muted);
+}
+
+.ob-select-positioner {
+  z-index: 70;
+  outline: none;
+}
+
+.ob-select-popup {
+  max-height: 18rem;
+  min-width: var(--anchor-width, 10rem);
+  overflow: auto;
+  padding: var(--obiter-space-8);
+  border-radius: var(--obiter-radius-lg);
+  background: var(--obiter-surface-raised);
+  box-shadow:
+    inset 0 0 0 1px var(--obiter-border),
+    var(--obiter-shadow-md);
+  outline: none;
+  font-family: var(--obiter-font-sans);
+}
+
+.ob-select-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--obiter-space-8);
+  padding: 6px var(--obiter-space-12);
+  border-radius: var(--obiter-radius-sm);
+  color: var(--obiter-text);
+  font-size: var(--obiter-text-meta);
+  cursor: pointer;
+}
+
+.ob-select-item[data-highlighted] {
+  background: var(--obiter-hover);
+}
+
+.ob-select-item[data-selected] {
+  background: var(--obiter-brand-soft);
+}
+
+.ob-switch-row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--obiter-space-12);
+  padding: 4px var(--obiter-space-8);
+  border: 0;
+  border-radius: var(--obiter-radius-pill);
+  background: transparent;
+  color: var(--obiter-text-muted);
+  font-size: var(--obiter-text-caption);
+  cursor: pointer;
+}
+
+.ob-switch-row:hover {
+  background: var(--obiter-hover);
+  color: var(--obiter-text);
+}
+
+.ob-switch-row[data-checked] {
+  background: var(--obiter-brand-soft);
+  color: var(--obiter-text);
+}
+
+.ob-switch-row:focus-visible {
+  outline: 2px solid var(--obiter-ring);
+  outline-offset: 2px;
+}
+
+.ob-switch-row[disabled],
+.ob-switch-row[data-disabled],
+.ob-switch-row[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.ob-switch {
+  position: relative;
+  display: inline-block;
+  width: 28px;
+  height: 16px;
+  flex: 0 0 28px;
+  border-radius: var(--obiter-radius-pill);
+  background: var(--obiter-border-strong);
+  transition: background-color 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ob-switch-row[data-checked] .ob-switch {
+  background: var(--obiter-brand);
+}
+
+.ob-switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--obiter-radius-pill);
+  background: var(--obiter-surface-raised);
+  transition: left 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ob-switch-row[data-checked] .ob-switch__thumb {
+  left: 14px;
+}
+
+.ob-tabs__list {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--obiter-radius-md);
+  background: var(--obiter-fill);
+}
+
+.ob-tabs__trigger {
+  position: relative;
+  height: var(--obiter-control-compact);
+  padding: 0 var(--obiter-space-8);
+  border: 0;
+  border-radius: var(--obiter-radius-sm);
+  background: transparent;
+  color: var(--obiter-text-muted);
+  font-size: var(--obiter-text-caption);
+  cursor: pointer;
+  transition:
+    color 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ob-tabs__trigger:hover {
+  color: var(--obiter-text);
+}
+
+.ob-tabs__trigger[aria-selected='true'] {
+  background: var(--obiter-surface-raised);
+  color: var(--obiter-text);
+  font-weight: 500;
+  box-shadow: var(--obiter-shadow-sm);
+}
+
+.ob-tabs__trigger[disabled] {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.ob-tabs__content {
+  padding-top: var(--obiter-space-16);
+  color: var(--obiter-text);
+}
+
+.ob-datepicker-input {
+  padding-right: 40px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ob-datepicker-toggle {
+  position: absolute;
+  right: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--obiter-radius-sm);
+  background: transparent;
+  color: var(--obiter-text-subtle);
+  cursor: pointer;
+}
+
+.ob-datepicker-toggle:hover {
+  background: var(--obiter-hover);
+  color: var(--obiter-text);
+}
+
+.ob-datepicker-toggle:focus-visible {
+  outline: 2px solid var(--obiter-ring);
+  outline-offset: 2px;
+}
+
+.ob-datepicker {
+  padding: var(--obiter-space-12);
+  border-radius: var(--obiter-radius-md);
+  background: var(--obiter-surface-raised);
+  box-shadow:
+    inset 0 0 0 1px var(--obiter-border),
+    var(--obiter-shadow-sm);
+  font-family: var(--obiter-font-sans);
+}
+
+.ob-datepicker__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--obiter-space-8);
+}
+
+.ob-datepicker__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--obiter-radius-sm);
+  background: transparent;
+  color: var(--obiter-text-subtle);
+  cursor: pointer;
+}
+
+.ob-datepicker__nav:hover {
+  background: var(--obiter-hover);
+  color: var(--obiter-text);
+}
+
+.ob-datepicker__month {
+  font-size: var(--obiter-text-meta);
+  color: var(--obiter-text);
+}
+
+.ob-datepicker__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+}
+
+.ob-datepicker__weekday {
+  padding-bottom: 4px;
+  font-size: var(--obiter-text-caption);
+  color: var(--obiter-text-subtle);
+}
+
+.ob-datepicker__day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--obiter-radius-sm);
+  background: transparent;
+  color: var(--obiter-text);
+  font-family: var(--obiter-font-sans);
+  font-size: var(--obiter-text-caption);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.ob-datepicker__day:hover {
+  background: var(--obiter-hover);
+}
+
+.ob-datepicker__day[aria-current='date'] {
+  background: var(--obiter-brand);
+  color: var(--obiter-brand-fg);
+}
+
+@media (pointer: coarse) {
+  .ob-input,
+  .ob-select-trigger,
+  .ob-datepicker-toggle,
+  .ob-datepicker__day {
+    min-height: 44px;
+  }
+
+  .ob-datepicker__day {
+    width: 44px;
+    height: 44px;
+  }
+}

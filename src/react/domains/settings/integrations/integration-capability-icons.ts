@@ -1,0 +1,58 @@
+import type { ComponentType } from 'react'
+import {
+  BookOpen,
+  Browser,
+  CalendarBlank,
+  ChatText,
+  CheckCircle,
+  Clock,
+  FileArrowDown,
+  FileArrowUp,
+  FileText,
+  Flag,
+  FloppyDisk,
+  Folders,
+  GridNine,
+  Hash,
+  House,
+  ListChecks,
+  MagnifyingGlass,
+  NotePencil,
+  Scales,
+  Users,
+} from '../../../icons'
+import type { IconProps } from '../../../icons/icon-base'
+import type { IntegrationIconId } from '../types'
+
+export const CAPABILITY_ICONS = {
+  channel: Hash,
+  mention: ChatText,
+  'post-update': Flag,
+  'direct-message': Users,
+  'read-mail': FileText,
+  draft: NotePencil,
+  attachment: FileArrowDown,
+  diary: CalendarBlank,
+  'find-time': Clock,
+  deadline: Flag,
+  files: Folders,
+  save: FloppyDisk,
+  index: MagnifyingGlass,
+  matter: Scales,
+  time: Clock,
+  task: ListChecks,
+  envelope: FileArrowUp,
+  signature: CheckCircle,
+  company: Browser,
+  filing: FileText,
+  title: House,
+  'title-plan': GridNine,
+  notice: Flag,
+  search: MagnifyingGlass,
+  watch: Clock,
+  legislation: BookOpen,
+  commencement: CalendarBlank,
+} as const satisfies Record<
+  IntegrationIconId,
+  ComponentType<IconProps<'regular'>>
+>

@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noEmit": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["bun"],
+    "paths": {
+      "@obiter/ui": ["./src/react/index.ts"],
+      "@obiter/ui/icons": ["./src/react/icons/index.ts"],
+      "@obiter/ui/icons/shell": ["./src/react/icons/shell.ts"],
+      "@obiter/ui/person-name": ["./src/react/primitives/person-name.tsx"],
+      "@obiter/ui/agent-presence": [
+        "./src/react/primitives/agent-presence.tsx"
+      ],
+      "@obiter/ui/shell": ["./src/react/shell/index.ts"],
+      "@obiter/ui/agent": ["./src/react/domains/agent/index.ts"],
+      "@obiter/ui/tables": ["./src/react/tables/index.ts"],
+      "@obiter/ui/overlays": ["./src/react/overlays/index.ts"],
+      "@obiter/ui/research": ["./src/react/domains/research/index.ts"],
+      "@obiter/ui/documents": ["./src/react/domains/documents/index.ts"],
+      "@obiter/ui/settings": ["./src/react/domains/settings/index.ts"]
+    }
+  },
+  "include": ["src", "catalogue", "examples", "tests", "scripts"]
+}

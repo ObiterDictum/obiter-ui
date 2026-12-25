@@ -1,0 +1,222 @@
+@import 'tailwindcss' source(none);
+@import './tokens.css';
+@import './fonts.css';
+@import './print.css';
+@import './styles/agent-presence.css';
+
+@custom-variant dark (&:where([data-theme='dark'] *));
+
+@theme inline {
+  --color-canvas: var(--obiter-canvas);
+  --color-surface: var(--obiter-surface);
+  --color-raised: var(--obiter-surface-raised);
+  --color-line: var(--obiter-border);
+  --color-line-strong: var(--obiter-border-strong);
+  --color-ink: var(--obiter-text);
+  --color-muted: var(--obiter-text-muted);
+  --color-subtle: var(--obiter-text-subtle);
+
+  --color-brand: var(--obiter-brand);
+  --color-brand-fg: var(--obiter-brand-fg);
+  --color-brand-pressed: var(--obiter-brand-pressed);
+  --color-brand-accent: var(--obiter-brand-accent);
+  --text-color-brand: var(--obiter-brand-accent);
+  --text-color-brand-pressed: var(--obiter-brand-accent-pressed);
+  --text-decoration-color-brand: var(--obiter-brand-accent);
+  --border-color-brand: var(--obiter-brand-accent);
+  --outline-color-brand: var(--obiter-brand-accent);
+  --ring-color-brand: var(--obiter-brand-accent);
+  --accent-color-brand: var(--obiter-brand-accent);
+  --color-ring: var(--obiter-ring);
+  --color-overlay: var(--obiter-overlay);
+
+  --color-info: var(--obiter-status-info);
+  --color-info-fg: var(--obiter-status-info-fg);
+  --color-success: var(--obiter-status-success);
+  --color-success-fg: var(--obiter-status-success-fg);
+  --color-warning: var(--obiter-status-warning);
+  --color-warning-fg: var(--obiter-status-warning-fg);
+  --color-danger: var(--obiter-status-danger);
+  --color-danger-fg: var(--obiter-status-danger-fg);
+
+  --color-inset: var(--obiter-inset);
+  --color-fill: var(--obiter-fill);
+  --color-fill-hover: var(--obiter-fill-hover);
+  --color-paper: var(--obiter-paper);
+  --color-paper-ink: var(--obiter-paper-ink);
+  --color-paper-muted: var(--obiter-paper-muted);
+  --color-brand-hover: var(--obiter-brand-hover);
+  --color-brand-soft: var(--obiter-brand-soft);
+  --color-hover: var(--obiter-hover);
+  --color-info-soft: var(--obiter-status-info-soft);
+  --color-success-soft: var(--obiter-status-success-soft);
+  --color-warning-soft: var(--obiter-status-warning-soft);
+  --color-danger-soft: var(--obiter-status-danger-soft);
+  --font-serif: var(--obiter-font-serif);
+
+  --breakpoint-compact: 1025px;
+
+  --breakpoint-wide: 1181px;
+  --height-control-compact: var(--obiter-control-compact);
+  --height-control: var(--obiter-control-default);
+  --height-control-large: var(--obiter-control-large);
+  --height-row: var(--obiter-row-height);
+  --min-height-row: var(--obiter-row-height);
+  --width-panel: var(--obiter-panel-width);
+  --spacing-1: var(--obiter-space-4);
+  --spacing-2: var(--obiter-space-8);
+  --spacing-3: var(--obiter-space-12);
+  --spacing-4: var(--obiter-space-16);
+  --spacing-6: var(--obiter-space-24);
+  --spacing-8: var(--obiter-space-32);
+  --spacing-10: var(--obiter-space-40);
+  --spacing-12: var(--obiter-space-48);
+  --spacing-14: var(--obiter-space-56);
+  --text-page: var(--obiter-text-page);
+  --text-page--line-height: var(--obiter-text-page-line-height);
+  --text-page--font-weight: var(--obiter-text-page-weight);
+  --text-page--letter-spacing: var(--obiter-text-page-tracking);
+  --text-section: var(--obiter-text-section);
+  --text-section--line-height: var(--obiter-text-section-line-height);
+  --text-section--font-weight: var(--obiter-text-section-weight);
+  --text-section--letter-spacing: var(--obiter-text-section-tracking);
+  --text-item: var(--obiter-text-item);
+  --text-item--line-height: var(--obiter-text-item-line-height);
+  --text-item--font-weight: var(--obiter-text-item-weight);
+  --text-item--letter-spacing: var(--obiter-text-item-tracking);
+  --text-body: var(--obiter-text-body);
+  --text-body--line-height: var(--obiter-text-body-line-height);
+  --text-body--font-weight: var(--obiter-text-body-weight);
+  --text-body--letter-spacing: var(--obiter-text-body-tracking);
+  --text-meta: var(--obiter-text-meta);
+  --text-meta--line-height: var(--obiter-text-meta-line-height);
+  --text-meta--font-weight: var(--obiter-text-meta-weight);
+  --text-meta--letter-spacing: var(--obiter-text-meta-tracking);
+  --text-caption: var(--obiter-text-caption);
+  --text-caption--line-height: var(--obiter-text-caption-line-height);
+  --text-caption--font-weight: var(--obiter-text-caption-weight);
+  --text-caption--letter-spacing: var(--obiter-text-caption-tracking);
+
+  --color-reviewer-1: var(--obiter-reviewer-1);
+  --color-reviewer-1-surface: var(--obiter-reviewer-1-surface);
+  --color-reviewer-2: var(--obiter-reviewer-2);
+  --color-reviewer-2-surface: var(--obiter-reviewer-2-surface);
+  --color-reviewer-3: var(--obiter-reviewer-3);
+  --color-reviewer-3-surface: var(--obiter-reviewer-3-surface);
+  --color-reviewer-4: var(--obiter-reviewer-4);
+  --color-reviewer-4-surface: var(--obiter-reviewer-4-surface);
+  --color-reviewer-5: var(--obiter-reviewer-5);
+  --color-reviewer-5-surface: var(--obiter-reviewer-5-surface);
+  --color-reviewer-6: var(--obiter-reviewer-6);
+  --color-reviewer-6-surface: var(--obiter-reviewer-6-surface);
+
+  --color-chart-1: var(--obiter-chart-1);
+  --color-chart-2: var(--obiter-chart-2);
+  --color-chart-3: var(--obiter-chart-3);
+  --color-chart-4: var(--obiter-chart-4);
+
+  --color-span-person-name: var(--obiter-span-person-name-bg);
+  --color-span-person-name-fg: var(--obiter-span-person-name-fg);
+  --color-span-email: var(--obiter-span-email-bg);
+  --color-span-email-fg: var(--obiter-span-email-fg);
+  --color-span-phone: var(--obiter-span-phone-bg);
+  --color-span-phone-fg: var(--obiter-span-phone-fg);
+  --color-span-address: var(--obiter-span-address-bg);
+  --color-span-address-fg: var(--obiter-span-address-fg);
+  --color-span-date: var(--obiter-span-date-bg);
+  --color-span-date-fg: var(--obiter-span-date-fg);
+  --color-span-government-id: var(--obiter-span-government-id-bg);
+  --color-span-government-id-fg: var(--obiter-span-government-id-fg);
+  --color-span-account-number: var(--obiter-span-account-number-bg);
+  --color-span-account-number-fg: var(--obiter-span-account-number-fg);
+  --color-span-secret: var(--obiter-span-secret-bg);
+  --color-span-secret-fg: var(--obiter-span-secret-fg);
+  --color-span-passport: var(--obiter-span-passport-bg);
+  --color-span-passport-fg: var(--obiter-span-passport-fg);
+  --color-span-drivers-license: var(--obiter-span-drivers-license-bg);
+  --color-span-drivers-license-fg: var(--obiter-span-drivers-license-fg);
+  --color-span-url: var(--obiter-span-url-bg);
+  --color-span-url-fg: var(--obiter-span-url-fg);
+  --color-span-ip-address: var(--obiter-span-ip-address-bg);
+  --color-span-ip-address-fg: var(--obiter-span-ip-address-fg);
+  --color-span-national-insurance: var(--obiter-span-national-insurance-bg);
+  --color-span-national-insurance-fg: var(--obiter-span-national-insurance-fg);
+  --color-span-case-reference: var(--obiter-span-case-reference-bg);
+  --color-span-case-reference-fg: var(--obiter-span-case-reference-fg);
+  --color-span-organisation-name: var(--obiter-span-organisation-name-bg);
+  --color-span-organisation-name-fg: var(--obiter-span-organisation-name-fg);
+
+  --font-sans: var(--obiter-font-sans);
+  --font-mono: var(--obiter-font-mono);
+
+  --radius-sm: var(--obiter-radius-sm);
+  --radius-md: var(--obiter-radius-md);
+  --radius-lg: var(--obiter-radius-lg);
+  --radius-xl: var(--obiter-radius-xl);
+  --radius-pill: var(--obiter-radius-pill);
+
+  --shadow-sm: var(--obiter-shadow-sm);
+  --shadow-md: var(--obiter-shadow-md);
+  --shadow-lg: var(--obiter-shadow-lg);
+}
+
+@theme {
+  --container-page: 60rem;
+  --container-pane: 56rem;
+  --container-pane-wide: 68rem;
+  --container-pane-full: 78rem;
+}
+
+@layer base {
+  html {
+    background-color: var(--obiter-canvas);
+    color: var(--obiter-text);
+    font-family: var(--obiter-font-sans);
+  }
+
+  body {
+    background-color: var(--obiter-canvas);
+    color: var(--obiter-text);
+    font-family: var(--obiter-font-sans);
+    font-size: var(--obiter-text-body);
+    line-height: var(--obiter-text-body-line-height);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--obiter-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [aria-pressed='true'] {
+      outline: 1px solid Highlight;
+      outline-offset: -1px;
+    }
+  }
+}
+
+@layer utilities {
+  .app-drag {
+    -webkit-app-region: drag;
+  }
+
+  .app-no-drag {
+    -webkit-app-region: no-drag;
+  }
+
+  .popup-edge-state:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    scale: 0.98;
+  }
+}

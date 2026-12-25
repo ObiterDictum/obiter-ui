@@ -1,0 +1,69 @@
+@media print {
+  body:has([data-document-desk]) {
+    margin: 0 !important;
+  }
+
+  body:has([data-document-desk]) * {
+    visibility: hidden !important;
+  }
+
+  body:has([data-document-desk]) [data-document-desk],
+  body:has([data-document-desk]) [data-document-desk] * {
+    visibility: visible !important;
+  }
+
+  [data-print-hide],
+  [data-verification-layer] {
+    display: none !important;
+  }
+
+  body:has([data-document-desk]) *:has([data-document-desk]) {
+    position: static !important;
+    overflow: visible !important;
+  }
+
+  body:has([data-document-desk]) [data-document-desk] {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: none !important;
+  }
+
+  body:has([data-document-desk]) [data-document-desk] > div {
+    padding: 0 !important;
+  }
+
+  body:has([data-document-desk])
+    [data-document-desk]
+    div:has(> [data-document-sheet-frame]) {
+    gap: 0 !important;
+  }
+
+  [data-document-sheet-frame] {
+    width: auto !important;
+    min-height: 0 !important;
+    break-after: page;
+  }
+
+  [data-document-sheet-frame]:last-child {
+    break-after: auto;
+  }
+
+  [data-document-sheet] {
+    position: static !important;
+    transform: none !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  [data-selected-text] {
+    background-color: transparent !important;
+  }
+
+  [data-document-desk] textarea::selection {
+    background: transparent !important;
+  }
+}
